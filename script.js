@@ -79,28 +79,7 @@ if (form) {
     const labels=JSON.parse(document.getElementById('plan-labels').textContent);
   const estimate=document.getElementById('estimate');
   const yen=n=>'¥'+Math.round(n).toLocaleString('en-US');
-  function quote(){
-    const f=form.elements;
-    const nights=(departure.valueAsNumber-arrival.valueAsNumber)/86400000;
-    const people=Number(f.adults.value)+Number(f.children.value);
-    if(!(nights>0 && people>=1 && people<=8 && Number.isInteger(people)))return '';
-    const day=arrival.valueAsDate.getUTCDay();
-    if(nights>4)return labels[24];
-    for(let i=0;i<nights;i++){
-      const d=new Date(arrival.valueAsNumber+i*86400000);
-      const md=(d.getUTCMonth()+1)*100+d.getUTCDate();
-      if(md>=1224 || md<=103 || (md>=429 && md<=505) || (md>=813 && md<=816))return labels[24];
-    }
-    const weekday=day>=1 && day+nights<=5;
-    let rate=0;
-    if(nights===1)rate=(day>=1&&day<=4)?32400:38500;
-    else if(weekday) rate=({2:64800,3:82500,4:99800})[nights];
-    if(day===5 && nights===2)rate=64800;
-    if(day===0 && nights===2)rate=54600;
-    if(!rate)return labels[24];
-    const total=rate+Math.max(0,people-5)*5500*nights+Number(f.late.value)*4000;
-    return labels[22]+' · '+yen(total)+' · '+yen(total/nights)+' '+labels[28]+' · '+yen(total/people/nights)+' '+labels[23]+(f.coupon.value.trim()?' · '+labels[26]:'');
-  }
+  function quote(){return '';}
   const refresh=()=>{estimate.textContent=quote();};
   form.addEventListener('input',refresh);
   form.addEventListener('change',()=>{hidePrepared();refresh();});
