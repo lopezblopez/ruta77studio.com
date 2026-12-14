@@ -105,6 +105,78 @@ if (form) {
   form.addEventListener('input',refresh);
   form.addEventListener('change',()=>{hidePrepared();refresh();});
   refresh();
+    const locale=form.dataset.locale;
+  const [heading,legend,busy,offline,prev,nextMonth,pick,until]=({
+    es:['Calendario de noches','○ Consultar · × No disponible','Hay noches no disponibles. Elige otras fechas.','Calendario sin conexión. Consulta por mensaje.','Anterior','Siguiente','Elige la entrada','Elige la salida. Puedes salir el día de otra entrada.'],
+    en:['Stay calendar','○ Enquire · × Unavailable','Some nights are unavailable. Please change dates.','Calendar offline. Please enquire.','Previous','Next','Select arrival','Select departure. Check-out on another arrival day is possible.'],
+    ja:['宿泊カレンダー','○ 要問合せ · × 宿泊不可','宿泊できない日が含まれています。日程を変更してください。','カレンダーを表示できません。お問い合わせください。','前月','翌月','チェックイン日を選択','チェックアウト日を選択（次の予約の到着日も選択可）']
+  })[locale];
+  let blocks=[],month=0,loaded=false;
+  const overlaps=(a,b)=>blocks.some(([start,end])=>a<end && b>start);
+  const conflict=()=>arrival.value && departure.value>arrival.value && overlaps(arrival.value,departure.value);
+  const calendar=document.createElement('div');
+  calendar.style.cssText='background:#faf8f0;color:#17231e;padding:16px;border-radius:12px;margin:20px auto;max-width:480px;width:100%;box-sizing:border-box';
+  calendar.setAttribute('aria-label',heading);
+  calendar.setAttribute('role','group');
+  arrival.closest('.form-row').before(calendar);
+  const iso=d=>d.toISOString().slice(0,10);
+  function draw(){
+    const today=tokyoToday(),base=new Date(today+'T00:00:00Z');
+    const date=n=>new Date(Date.UTC(base.getUTCFullYear(),base.getUTCMonth()+month,n));
+    const fmt=(day,opts)=>day.toLocaleDateString(locale,{timeZone:'UTC',...opts});
+    const selecting=arrival.value && !departure.value;
+    calendar.replaceChildren();
+    function el(parent,tag,caption,css=''){
+      const item=document.createElement(tag);
+      if(tag==='button')item.type='button';
+      item.style.cssText=css;item.textContent=caption;parent.append(item);return item;
+    }
+    el(calendar,'b',heading);
+    const btn='border:0;padding:4px;min-width:0;width:100%;min-height:36px;font:inherit;font-size:14px;border-radius:5px;text-align:center;display:block;cursor:pointer;background:#e1e9df;color:#183a2e;';
+    const bar=el(calendar,'div','','display:grid;grid-template-columns:40px 1fr 40px;align-items:center;text-align:center;margin:12px 0');
+    const back=el(bar,'button','‹',btn);back.ariaLabel=prev;back.disabled=!month;
+    back.onclick=()=>{month--;draw()};
+    el(bar,'strong',fmt(date(1),{year:'numeric',month:'long'})).setAttribute('aria-live','polite');
+    const forward=el(bar,'button','›',btn);forward.ariaLabel=nextMonth;forward.disabled=month>=11;
+    forward.onclick=()=>{month++;draw()};
+    const grid=el(calendar,'div','','display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font-size:12px');
+    for(let i=0;i<7;i++)el(grid,'span',fmt(new Date(Date.UTC(2026,0,4+i)),{weekday:'narrow'}));
+    for(let i=0;i<date(1).getUTCDay();i++)el(grid,'span','');
+    for(let n=1;date(n).getUTCMonth()===date(1).getUTCMonth();n++){
+      const day=iso(date(n)),past=day<today,blocked=overlaps(day,iso(date(n+1)));
+      const end=selecting && day>arrival.value;
+      const disabled=past || (end?overlaps(arrival.value,day):blocked);
+      const active=day===arrival.value || day===departure.value;
+      const color=active?'background:#214739;color:white;':past?'background:none;color:#999;':blocked?'background:#f2dfd8;color:#902e19;':arrival.value<day && day<departure.value?'background:#bdd4bf;':'';
+      const b=el(grid,'button',n+(past?'':blocked?' ×':' ○'),btn+color+(disabled?'cursor:default;':''));
+      b.disabled=!!disabled;b.ariaLabel=day+' '+(end?until:pick);
+      b.onclick=()=>{
+        if(end)departure.value=day;
+        else {arrival.value=day;departure.value='';}
+        (end?departure:arrival).dispatchEvent(new Event('change',{bubbles:true}));
+      };
+    }
+    el(calendar,'div',legend,'margin-top:12px;font-size:14px');
+    el(calendar,'div',selecting?until:pick,'font-size:13px');
+  }
+  function updateDates(){
+    if(loaded)draw();
+    departure.setCustomValidity(conflict()?busy:'');
+    if(conflict()){hidePrepared();estimate.textContent=busy;}
+  }
+  form.addEventListener('change',updateDates);
+  form.addEventListener('input',updateDates);
+  async function syncCalendar(){
+    try{
+      const response=await fetch('/availability.json',{cache:'no-store'});
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(!Array.isArray(data.blocked)||!data.blocked.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d))&&pair[0]<pair[1]))throw Error();
+      blocks=data.blocked;loaded=true;refresh();updateDates();
+    }catch{loaded=false;calendar.textContent=offline;}
+  }
+  syncCalendar();
+  window.addEventListener('pageshow',e=>{if(e.persisted)syncCalendar();});
   form.addEventListener('submit', e => {
     e.preventDefault();
     if(!form.reportValidity()) return;
