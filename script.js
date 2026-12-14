@@ -93,7 +93,7 @@ if (form) {
     }
     const weekday=day>=1 && day+nights<=5;
     let rate=0;
-    if(nights===1)rate=38500;
+    if(nights===1)rate=(day>=1&&day<=4)?32400:38500;
     else if(weekday) rate=({2:64800,3:82500,4:99800})[nights];
     if(day===5 && nights===2)rate=64800;
     if(day===0 && nights===2)rate=54600;
