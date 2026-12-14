@@ -85,7 +85,6 @@ if (form) {
     const people=Number(f.adults.value)+Number(f.children.value);
     if(!(nights>0 && people>=1 && people<=8 && Number.isInteger(people)))return '';
     const day=arrival.valueAsDate.getUTCDay();
-    if(nights===1 && [0,5,6].includes(day))return labels[25];
     if(nights>4)return labels[24];
     for(let i=0;i<nights;i++){
       const d=new Date(arrival.valueAsNumber+i*86400000);
@@ -94,8 +93,9 @@ if (form) {
     }
     const weekday=day>=1 && day+nights<=5;
     let rate=0;
-    if(weekday) rate=people===2?24800*nights:({3:83500,4:99800}[nights]||34800*nights);
-    if(day===5 && nights===2)rate=70800;
+    if(nights===1)rate=38500;
+    else if(weekday) rate=({2:64800,3:82500,4:99800})[nights];
+    if(day===5 && nights===2)rate=64800;
     if(day===0 && nights===2)rate=54600;
     if(!rate)return labels[24];
     const total=rate+Math.max(0,people-5)*5500*nights+Number(f.late.value)*4000;
