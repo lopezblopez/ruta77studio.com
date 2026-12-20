@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { background:#f6f3ec; color:#30271f; font:16px/1.65 system-ui,sans-serif; margin:0 }
+header,main { width:min(760px,92%); margin:auto }
+header,footer,.actions { display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between }
+header,footer { padding:22px 0; font-size:14px }
+header { border-bottom:1px solid #c9bba6; letter-spacing:.06em }
+a { color:#314b3e; text-underline-offset:4px }
+[aria-current] { font-weight:bold; text-decoration:none }
+h1 { font:normal clamp(30px,5vw,46px)/1.2 Georgia,serif; margin:32px 0 12px }
+.note { border-left:3px solid #8f613e; padding-left:16px }
+fieldset { margin:0; padding:0; min-width:0; border:0 }
+#sheet { padding:clamp(16px,4vw,36px); background:white; border:1px solid #ded6c8; border-radius:16px; margin-top:24px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+label,legend { display:block; font-weight:600; min-width:0 }
+#sheet > label,.choice,#passport { margin-top:20px }
+input:not([type=radio]),textarea { display:block; width:100%; min-width:0; margin-top:6px; border:1px solid #958e80; padding:11px; font:400 16px/1.4 system-ui,sans-serif; background:#fff; color:#17231e; border-radius:6px }
+.choice label { display:flex; align-items:flex-start; padding:9px 0; font-weight:400; gap:10px }
+input[type=radio] { flex:none; width:19px; height:19px; accent-color:#264236 }
+small,.fine { color:#5e564f; font-size:14px }
+.fine { padding-top:18px; border-top:1px solid #ded6c8 }
+button { font:inherit; cursor:pointer; background:#254236; color:white; border:1px solid #254236; border-radius:24px; padding:10px 22px }
+#erase { background:white; color:#254236 }
+:focus-visible { outline:3px solid #ba672e; outline-offset:3px }
+@media(max-width:560px) { .pair { grid-template-columns:1fr } .actions button { width:100% } }
+@media screen { #paper { display:none } }
+@media print {
+  @page { margin:18mm }
+  body { color:#000; background:#fff; font-size:11pt }
+  main,header { display:none }
+  dt { margin-top:12pt; font-weight:bold }
+  dd { margin:0; border-bottom:1px solid #aaa; white-space:pre-wrap; overflow-wrap:anywhere }
+}

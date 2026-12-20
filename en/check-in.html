@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Guest registration · Ruta77 Studio</title>
+<link rel="stylesheet" href="/check-in.css">
+<script src="/check-in.js" defer></script>
+</head>
+<body>
+<header><strong>RUTA77 STUDIO</strong><nav><a href="/check-in.html" lang="ja">日本語</a> · <a href="/en/check-in.html" lang="en" aria-current="page">English</a> · <a href="/es/check-in.html" lang="es">Español</a></nav></header>
+<main>
+<h1>Guest registration</h1>
+<p>One form per guest, including children. An adult can complete it on a child’s behalf. For confirmed stays only.</p>
+<p class="note">Fill out this form on your device. Print it and hand it to the accommodation manager on arrival. If you cannot print it, register with the manager before your stay begins. Filling it out here does not submit your details or verify your identity.</p>
+<noscript>Enable JavaScript to prepare your form or register on arrival.</noscript>
+<form autocomplete="off" data-date-error="Check-out must be after check-in." data-empty="Please complete this field." data-reset="Clear all details on this form?">
+<fieldset disabled id="sheet">
+<div class="pair"><label>Check-in<input id="arrival" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>Check-out<input id="departure" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label></div>
+<label>Full name, including family name<input id="fullname" type="text" required maxlength="180" autocomplete="off" spellcheck="false"></label>
+<label>Full home address, including country<textarea id="address" rows="2" maxlength="360" required autocomplete="off" spellcheck="false"></textarea></label>
+<label>Occupation<input id="occupation" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><small>For example, student, preschool child, retired or not employed.</small>
+<fieldset class="choice">
+<legend>Is this guest a foreign national without a home address in Japan?</legend>
+<label><input type="radio" name="foreignVisitor" value="yes" required>Yes, both conditions apply</label>
+<label><input type="radio" name="foreignVisitor" value="no" required>No, the guest has an address in Japan or is a Japanese national</label>
+</fieldset>
+<fieldset id="passport" disabled hidden>
+<div class="pair"><label>Nationality<input id="nationality" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>Passport number<input id="number" type="text" required maxlength="40" autocomplete="off" spellcheck="false"></label></div>
+<p class="note">Show the manager your original passport. A copy will be kept with the register. Do not send documents by email or LINE.</p>
+</fieldset>
+<p class="fine">The manager will keep the guest register for three years under Japan’s Private Lodging Business Act and may provide it to the competent authorities as required. This website does not store or transmit your details.</p>
+<div class="actions"><button type="submit">Print form</button><button type="button" id="erase">Clear details</button></div>
+</fieldset>
+</form>
+<p>On a shared device, clear the form when finished and collect all printed copies.</p>
+<footer><a href="/en/#contact">← Back to the waiting list</a><a href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility01.html" rel="noreferrer" target="_blank">Japan Tourism Agency guidance ↗</a></footer>
+</main>
+<section id="paper" hidden><h2>Ruta77 Studio · 宿泊者名簿</h2><dl></dl><p>Registration date　________ / ____ / ____</p></section>
+</body></html>
