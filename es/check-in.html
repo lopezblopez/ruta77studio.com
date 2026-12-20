@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Registro de huéspedes · Ruta77 Studio</title>
+<link rel="stylesheet" href="/check-in.css">
+<script src="/check-in.js" defer></script>
+</head>
+<body>
+<header><strong>RUTA77 STUDIO</strong><nav><a href="/check-in.html" lang="ja">日本語</a> · <a href="/en/check-in.html" lang="en">English</a> · <a href="/es/check-in.html" lang="es" aria-current="page">Español</a></nav></header>
+<main>
+<h1>Registro de huéspedes</h1>
+<p>Una ficha por persona, también para cada menor. Un adulto puede rellenarla en su nombre. Solo para estancias confirmadas.</p>
+<p class="note">Esta ficha se rellena en tu dispositivo. Imprímela y entrégala al responsable del alojamiento al llegar. Si no puedes imprimir, completa el registro con el responsable antes de alojarte. Rellenarla aquí no envía los datos ni completa la identificación.</p>
+<noscript>Activa JavaScript para preparar la ficha o complétala al llegar.</noscript>
+<form autocomplete="off" data-date-error="La salida debe ser posterior a la entrada." data-empty="Completa este campo." data-reset="¿Borrar todos los datos de esta ficha?">
+<fieldset disabled id="sheet">
+<div class="pair"><label>Entrada<input id="arrival" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>Salida<input id="departure" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label></div>
+<label>Nombre y apellidos completos<input id="fullname" type="text" required maxlength="180" autocomplete="off" spellcheck="false"></label>
+<label>Domicilio habitual completo, incluido el país<textarea id="address" rows="2" maxlength="360" required autocomplete="off" spellcheck="false"></textarea></label>
+<label>Ocupación<input id="occupation" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><small>Por ejemplo, estudiante, menor en edad preescolar, jubilado o sin empleo.</small>
+<fieldset class="choice">
+<legend>¿Tiene esta persona nacionalidad extranjera y carece de domicilio en Japón?</legend>
+<label><input type="radio" name="foreignVisitor" value="yes" required>Sí, cumple ambas condiciones</label>
+<label><input type="radio" name="foreignVisitor" value="no" required>No, tiene domicilio en Japón o nacionalidad japonesa</label>
+</fieldset>
+<fieldset id="passport" disabled hidden>
+<div class="pair"><label>Nacionalidad<input id="nationality" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>Número de pasaporte<input id="number" type="text" required maxlength="40" autocomplete="off" spellcheck="false"></label></div>
+<p class="note">Presenta el pasaporte original al responsable. Se conservará una copia junto con el registro. No envíes documentos por correo ni LINE.</p>
+</fieldset>
+<p class="fine">El responsable conservará el registro durante tres años para cumplir la normativa japonesa de alojamiento en viviendas. Puede facilitarlo a las autoridades competentes cuando proceda. La web no guarda ni transmite estos datos.</p>
+<div class="actions"><button type="submit">Imprimir ficha</button><button type="button" id="erase">Borrar datos</button></div>
+</fieldset>
+</form>
+<p>Si compartes el dispositivo, borra la ficha al terminar y recoge todas las copias impresas.</p>
+<footer><a href="/es/#contact">← Volver a la lista de espera</a><a href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility01.html" rel="noreferrer" target="_blank">Guía oficial de la Agencia de Turismo de Japón ↗</a></footer>
+</main>
+<section id="paper" hidden><h2>Ruta77 Studio · 宿泊者名簿</h2><dl></dl><p>Fecha de registro　________ / ____ / ____</p></section>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>宿泊者名簿 · Ruta77 Studio</title>
+<link rel="stylesheet" href="/check-in.css">
+<script src="/check-in.js" defer></script>
+</head>
+<body>
+<header><strong>RUTA77 STUDIO</strong><nav><a href="/check-in.html" lang="ja" aria-current="page">日本語</a> · <a href="/en/check-in.html" lang="en">English</a> · <a href="/es/check-in.html" lang="es">Español</a></nav></header>
+<main>
+<h1>宿泊者名簿</h1>
+<p>ご予約が確定した方専用です。乳幼児を含め、お一人につき１枚ご記入ください。お子さまの分は保護者が代筆できます。</p>
+<p class="note">この端末で記入し、印刷した用紙を到着時に宿泊施設の担当者へお渡しください。印刷できない場合は、宿泊開始までに担当者のもとでご記入ください。ここで入力しただけでは、情報は送信されず、本人確認も完了しません。</p>
+<noscript>JavaScriptを有効にするか、到着時にご記入ください。</noscript>
+<form autocomplete="off" data-date-error="チェックアウト日はチェックイン日より後の日付を選んでください。" data-empty="この項目を入力してください。" data-reset="この用紙の入力内容をすべて消去しますか？">
+<fieldset disabled id="sheet">
+<div class="pair"><label>チェックイン日<input id="arrival" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>チェックアウト日<input id="departure" type="date" required maxlength="120" autocomplete="off" spellcheck="false"></label></div>
+<label>氏名（フルネーム）<input id="fullname" type="text" required maxlength="180" autocomplete="off" spellcheck="false"></label>
+<label>現住所（海外の場合は国名も記入）<textarea id="address" rows="2" maxlength="360" required autocomplete="off" spellcheck="false"></textarea></label>
+<label>職業<input id="occupation" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><small>記入例：会社員、学生、未就学児、無職など</small>
+<fieldset class="choice">
+<legend>日本国内に住所のない外国籍の方ですか？</legend>
+<label><input type="radio" name="foreignVisitor" value="yes" required>はい、両方に該当します</label>
+<label><input type="radio" name="foreignVisitor" value="no" required>いいえ、日本国内に住所がある、または日本国籍です</label>
+</fieldset>
+<fieldset id="passport" disabled hidden>
+<div class="pair"><label>国籍<input id="nationality" type="text" required maxlength="120" autocomplete="off" spellcheck="false"></label><label>旅券番号<input id="number" type="text" required maxlength="40" autocomplete="off" spellcheck="false"></label></div>
+<p class="note">担当者に旅券の原本をご提示ください。旅券の写しは宿泊者名簿とともに保管します。本人確認書類はメールやLINEで送らないでください。</p>
+</fieldset>
+<p class="fine">住宅宿泊事業法に基づき、宿泊者名簿は作成日から３年間保管し、法令に基づく求めがあった場合は所管行政機関に提出します。このサイトは入力内容を保存・送信しません。</p>
+<div class="actions"><button type="submit">印刷する</button><button type="button" id="erase">入力内容を消去</button></div>
+</fieldset>
+</form>
+<p>共用端末の場合は、記入後に入力内容を消去し、印刷した用紙をすべてお持ちください。</p>
+<footer><a href="/#contact">← ウェイティングリストに戻る</a><a href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility01.html" rel="noreferrer" target="_blank">観光庁の案内 ↗</a></footer>
+</main>
+<section id="paper" hidden><h2>Ruta77 Studio · 宿泊者名簿</h2><dl></dl><p>記入日　________ / ____ / ____</p></section>
+</body></html>
