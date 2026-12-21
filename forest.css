@@ -1,0 +1,41 @@
+.forest{position:relative;isolation:isolate;background:#233322;color:#fffaf0;display:flex;align-items:end;min-height:clamp(530px,76svh,850px)}
+.forest img,.forest:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;z-index:-2}
+.forest:after{content:"";background:linear-gradient(90deg,rgba(10,22,15,.69),transparent 88%),linear-gradient(0deg,#0a150f91,transparent 70%);z-index:-1}
+.forest-copy{width:min(1240px,90%);margin:auto auto 0;padding:65px 0 6vh}
+.forest-copy p{letter-spacing:.18em;font:600 12px/1.6 system-ui}
+.forest-copy h1{font:400 clamp(58px,6vw,94px)/1.02 Georgia,serif;letter-spacing:-.04em;color:inherit;margin:20px 0}
+:lang(ja) .forest-copy h1{font:400 clamp(40px,4.7vw,78px)/1.38 "Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.01em}
+.forest-copy div{font-size:clamp(15px,1.35vw,20px);line-height:1.7}
+.forest-copy a,.channels a{display:inline-flex;align-items:center;justify-content:center;margin:26px 20px 0 0;padding:15px 22px;color:#20332a;background:#fffaf1;font-size:14px;font-weight:600}
+.forest-copy a+a{background:none;color:white;border-bottom:1px solid;padding-inline:2px}
+.forest-copy a:hover,.channels a:hover{background:#e5d8c4;color:#162e25}
+.alerts{display:grid;grid-template-columns:1.35fr 1fr;gap:8vw;overflow-wrap:anywhere}
+.alerts h2{font-size:clamp(32px,4vw,56px);line-height:1.25}
+.alerts p,.alerts a{font-size:16px;line-height:1.7}
+.alerts blockquote{margin:24px 0 4px;padding:8px 18px;border-left:2px solid #cfb891;font-size:19px}
+#copy-request{color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;font-size:14px}
+.channels{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 18px}
+.channels a{margin:0;flex:1;white-space:nowrap}
+.channels a:first-child{background:#dceecf;color:#173c26}
+.quickfact strong{font-size:clamp(17px,1.7vw,28px)}
+@media(max-width:800px){
+.alerts{grid-template-columns:minmax(0,1fr)}
+.forest{min-height:70svh}
+.forest:after{background:linear-gradient(0deg,#091c12ec,#0c1a0f77 65%,#091b110f)}
+.forest-copy{padding:115px 0 32px}
+.forest-copy h1{font-size:clamp(39px,11vw,63px)}
+:lang(ja) .forest-copy h1{font-size:9vw}
+.forest-copy a{margin:18px 12px 0 0;padding:13px;font-size:13px}
+.forest-copy a+a{margin-right:0}
+.forest-copy p{font-size:10px}
+.channels a{padding:12px;font-size:14px}
+}
+@media(max-width:800px){
+ :lang(ja) .forest-copy h1{font-size:8.25vw;letter-spacing:0}
+ .photo-led .quickfacts-inner{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ .photo-led .quickfact{min-width:0;padding:14px 8px;text-align:center;border-bottom:1px solid var(--line)}
+ .quickfact:nth-child(3){grid-column:1/-1;grid-row:1}
+ .quickfact strong{font-size:18px}
+ .quickfact span{font-size:10px}
+ .alerts{padding-bottom:60px}
+}
