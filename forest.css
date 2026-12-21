@@ -39,3 +39,32 @@
  .quickfact span{font-size:10px}
  .alerts{padding-bottom:60px}
 }
+
+/* Keep opening notices in the flow, including after browser translation. */
+.mobile-alert{display:none}
+.forest-copy h1,.forest-copy p,.forest-copy>div{text-wrap:balance}
+.forest-copy h1{line-break:strict;word-break:normal;overflow-wrap:normal}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:25px}
+.forest-copy .hero-actions a{margin:0;min-height:46px;line-height:1.4;text-align:center;max-width:100%}
+@media(max-width:1180px){
+ header.open nav .mobile-alert{display:flex;font-weight:700}
+ header.open nav{max-height:calc(100dvh - 82px);overflow-y:auto}
+}
+@media(max-width:680px){
+ body.photo-led{padding-bottom:env(safe-area-inset-bottom,0px)}
+ .forest{min-height:clamp(440px,68svh,650px)}
+ .forest-copy{padding:88px 0 28px;min-width:0}
+ .forest-copy p{letter-spacing:.1em;line-height:1.55}
+ .forest-copy h1{margin:15px 0 18px;line-height:1.09;font-size:clamp(30px,9.6vw,56px)}
+ :lang(ja) .forest-copy h1{font-size:min(8.25vw,46px);line-height:1.3;letter-spacing:0}
+ .forest-copy>div{line-height:1.55}
+ .forest-copy .hero-actions{margin-top:20px;gap:8px 16px}
+ .forest-copy .hero-actions a{font-size:14px;padding:12px 14px}
+ .forest-copy .hero-actions a+a{padding-inline:0}
+ .alerts{padding-bottom:0}
+}
+@media(max-width:360px){
+ .photo-led .header-inner{gap:3px;width:96%}
+ .brand-sub{letter-spacing:.08em}
+ .photo-led .languages{padding-left:2px}
+}
